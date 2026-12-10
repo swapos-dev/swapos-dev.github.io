@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SwapOS — run AI coding agents on your own server</title>
+<meta name="description" content="SwapOS runs AI coding agents on your own server. It schedules their jobs, keeps them running, and enforces rules around them. Early public preview, Apache-2.0.">
+<meta property="og:title" content="SwapOS">
+<meta property="og:description" content="Run AI coding agents on your own server: job scheduling, supervision and policy rules. Early public preview.">
+<meta property="og:url" content="https://swapos.dev/">
+<meta name="theme-color" content="#0B0F14">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0F14'/%3E%3Cpath d='M9 12h11l-3-3M23 20H12l3 3' stroke='%232DD4BF' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0B0F14; --panel: #111821; --line: #1E2A36; --text: #E6EDF3;
+    --muted: #8B9BAB; --accent: #2DD4BF; --warn: #F5B544;
+    --mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--sans); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 28px 0; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); }
+  .brand svg { width: 28px; height: 28px; }
+  nav a { color: var(--muted); margin-left: 20px; font-size: 15px; }
+  nav a:hover { color: var(--text); text-decoration: none; }
+  .hero { padding: 56px 0 40px; }
+  .badge { display: inline-block; font: 600 12px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase;
+           color: var(--warn); border: 1px solid #5a4519; background: #1d1608; padding: 6px 10px; border-radius: 999px; }
+  h1 { font-size: clamp(32px, 5.5vw, 52px); line-height: 1.1; margin: 20px 0 16px; letter-spacing: -0.02em; }
+  h1 span { color: var(--accent); }
+  .lead { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0 0 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; font-size: 15px; }
+  .btn.primary { background: var(--accent); color: #04201c; }
+  .btn.ghost { border: 1px solid var(--line); color: var(--text); }
+  .btn:hover { text-decoration: none; filter: brightness(1.08); }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px;
+        font: 14px/1.6 var(--mono); overflow-x: auto; margin: 36px 0 0; color: var(--text); }
+  pre .c { color: var(--muted); }
+  pre .p { color: var(--accent); user-select: none; }
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 22px; margin: 0 0 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 16px; }
+  .card h3 code { font: 600 15px var(--mono); color: var(--accent); }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  ul.todo { margin: 0; padding-left: 20px; color: var(--muted); }
+  ul.todo li { margin: 4px 0; }
+  .note { color: var(--muted); font-size: 15px; max-width: 700px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px;
+           display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+  footer a { color: var(--muted); margin-right: 16px; }
+  @media (max-width: 560px) { nav a:not(.gh) { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/" aria-label="SwapOS home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#111821" stroke="#1E2A36"/><path d="M9 12h11l-3-3M23 20H12l3 3" stroke="#2DD4BF" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      SwapOS
+    </a>
+    <nav>
+      <a href="https://github.com/swapos-dev/swapos/blob/main/docs/ARCHITECTURE.md">Architecture</a>
+      <a href="https://github.com/swapos-dev/swapos/tree/main/docs/adr">ADRs</a>
+      <a class="gh" href="https://github.com/swapos-dev/swapos">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <span class="badge">Early public preview · pre-alpha</span>
+      <h1>Run AI coding agents on <span>your own server</span>.</h1>
+      <p class="lead">SwapOS schedules agent jobs, keeps them running, and enforces rules around them. When an account hits its usage limit, the job waits for the reset and resumes instead of failing.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/swapos-dev/swapos">View on GitHub</a>
+        <a class="btn ghost" href="https://github.com/swapos-dev/swapos/blob/main/docs/ARCHITECTURE.md">Read the design</a>
+      </div>
+<pre><span class="c"># Requires Go 1.26 or newer</span>
+<span class="p">$ </span>git clone https://github.com/swapos-dev/swapos
+<span class="p">$ </span>cd swapos && make build   <span class="c"># bin/swaposd and bin/swapos</span>
+<span class="p">$ </span>make test</pre>
+    </div>
+
+    <section>
+      <h2>What exists today</h2>
+      <div class="grid">
+        <div class="card"><h3><code>swaposd</code></h3><p>A job scheduler and supervisor for agent jobs. It adopts running agents after a restart.</p></div>
+        <div class="card"><h3>Policy hook</h3><p>YAML rules that allow, ask or deny each tool call an agent makes.</p></div>
+        <div class="card"><h3>Output sandbox</h3><p>Large command output is stored in full and shrunk before it reaches the model.</p></div>
+        <div class="card"><h3>Usage limits</h3><p>Tracks usage per account. A job that hits a limit waits for the reset and resumes.</p></div>
+        <div class="card"><h3>Skills and MCP</h3><p>A skill format with layered lookup, and job operations as a stdio MCP server.</p></div>
+        <div class="card"><h3>Alpine VM image</h3><p>CI builds the image and boots it in QEMU as a smoke test. SSH login with your key.</p></div>
+      </div>
+      <p class="note" style="margin-top:18px">Claude Code is the only agent adapter so far.</p>
+    </section>
+
+    <section>
+      <h2>Not built yet</h2>
+      <ul class="todo">
+        <li>A first-boot wizard</li>
+        <li>A secrets store (OpenBao is chosen, not integrated)</li>
+        <li>Built-in apps: git forge, CI runner, metrics, logs, private network</li>
+        <li>A TUI or web UI. The CLI is the only interface.</li>
+        <li>Releases. There are no tagged versions or binary downloads.</li>
+      </ul>
+      <p class="note" style="margin-top:18px">Interfaces, file formats and the image layout will change without notice. Do not run it in production.</p>
+    </section>
+
+    <section>
+      <h2>Several accounts</h2>
+      <p class="note">SwapOS uses one account unless you turn pooling on. API keys and team plans are the supported way to spread work over more than one account. Switching between several personal subscriptions of one person may break your AI provider's terms.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <a href="https://github.com/swapos-dev/swapos">GitHub</a>
+      <a href="https://github.com/swapos-dev/swapos/blob/main/SECURITY.md">Security</a>
+      <a href="https://github.com/swapos-dev/swapos/blob/main/CONTRIBUTING.md">Contributing</a>
+    </div>
+    <div>Apache License 2.0</div>
+  </footer>
+</div>
+</body>
+</html>
