@@ -8,12 +8,14 @@
 <meta property="og:title" content="SwapOS">
 <meta property="og:description" content="Run AI coding agents on your own server: job scheduling, supervision and policy rules. Early public preview.">
 <meta property="og:url" content="https://swapos.dev/">
-<meta name="theme-color" content="#0B0F14">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230B0F14'/%3E%3Cpath d='M9 12h11l-3-3M23 20H12l3 3' stroke='%232DD4BF' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta property="og:image" content="https://swapos.dev/assets/swapos-logo.jpg">
+<meta name="theme-color" content="#F7F7F3">
+<link rel="icon" type="image/png" href="/assets/favicon-64.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <style>
   :root {
-    --bg: #0B0F14; --panel: #111821; --line: #1E2A36; --text: #E6EDF3;
-    --muted: #8B9BAB; --accent: #2DD4BF; --warn: #F5B544;
+    --bg: #F7F7F3; --panel: #FFFFFF; --line: #E2DFD6; --text: #1A2B40;
+    --muted: #5B6878; --accent: #1F3A5C; --gold: #A88A58; --warn: #8A5A12;
     --mono: ui-monospace, "JetBrains Mono", SFMono-Regular, Menlo, Consolas, monospace;
     --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
@@ -25,24 +27,27 @@
   .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
   header { display: flex; align-items: center; justify-content: space-between; padding: 28px 0; }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--text); }
-  .brand svg { width: 28px; height: 28px; }
+  .brand img { width: 36px; height: 36px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 260px; gap: 32px; align-items: center; }
+  .hero-logo { width: 260px; height: auto; }
+  @media (max-width: 760px) { .hero-grid { grid-template-columns: 1fr; } .hero-logo { order: -1; width: 180px; } }
   nav a { color: var(--muted); margin-left: 20px; font-size: 15px; }
   nav a:hover { color: var(--text); text-decoration: none; }
   .hero { padding: 56px 0 40px; }
   .badge { display: inline-block; font: 600 12px/1 var(--mono); letter-spacing: .04em; text-transform: uppercase;
-           color: var(--warn); border: 1px solid #5a4519; background: #1d1608; padding: 6px 10px; border-radius: 999px; }
+           color: var(--warn); border: 1px solid #E3CFA8; background: #FBF4E6; padding: 6px 10px; border-radius: 999px; }
   h1 { font-size: clamp(32px, 5.5vw, 52px); line-height: 1.1; margin: 20px 0 16px; letter-spacing: -0.02em; }
-  h1 span { color: var(--accent); }
+  h1 span { color: var(--gold); }
   .lead { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0 0 28px; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; }
   .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; font-size: 15px; }
-  .btn.primary { background: var(--accent); color: #04201c; }
+  .btn.primary { background: var(--accent); color: #FFFFFF; }
   .btn.ghost { border: 1px solid var(--line); color: var(--text); }
   .btn:hover { text-decoration: none; filter: brightness(1.08); }
   pre { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px;
         font: 14px/1.6 var(--mono); overflow-x: auto; margin: 36px 0 0; color: var(--text); }
   pre .c { color: var(--muted); }
-  pre .p { color: var(--accent); user-select: none; }
+  pre .p { color: var(--gold); user-select: none; }
   section { padding: 40px 0; border-top: 1px solid var(--line); }
   h2 { font-size: 22px; margin: 0 0 20px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
@@ -63,7 +68,7 @@
 <div class="wrap">
   <header>
     <a class="brand" href="/" aria-label="SwapOS home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#111821" stroke="#1E2A36"/><path d="M9 12h11l-3-3M23 20H12l3 3" stroke="#2DD4BF" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <img src="/assets/mark-256.png" alt="" width="36" height="36">
       SwapOS
     </a>
     <nav>
@@ -75,6 +80,8 @@
 
   <main>
     <div class="hero">
+     <div class="hero-grid">
+     <div>
       <span class="badge">Early public preview · pre-alpha</span>
       <h1>Run AI coding agents on <span>your own server</span>.</h1>
       <p class="lead">SwapOS schedules agent jobs, keeps them running, and enforces rules around them. When an account hits its usage limit, the job waits for the reset and resumes instead of failing.</p>
@@ -82,6 +89,9 @@
         <a class="btn primary" href="https://github.com/swapos-dev/swapos">View on GitHub</a>
         <a class="btn ghost" href="https://github.com/swapos-dev/swapos/blob/main/docs/ARCHITECTURE.md">Read the design</a>
       </div>
+     </div>
+      <img class="hero-logo" src="/assets/swapos-logo.png" alt="SwapOS logo" width="260">
+     </div>
 <pre><span class="c"># Requires Go 1.26 or newer</span>
 <span class="p">$ </span>git clone https://github.com/swapos-dev/swapos
 <span class="p">$ </span>cd swapos && make build   <span class="c"># bin/swaposd and bin/swapos</span>
